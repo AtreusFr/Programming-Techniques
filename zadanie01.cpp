@@ -274,8 +274,28 @@ bool isValid(const Date *date) {
 // tu mozete doplnit pomocne testovacie funkcie a struktury
 
 int main() {
+    
+    //uloha 1
+    // Position pos1 = {10, 20};
+    // printf("Testove zadanie 1\n");
+    // print(pos1);
+    // printf("\n");
+    
+    //uloha 2
+    // Position pos2 = {20, 20};
+    // printf("Testove zadanie 2\n");
+    // print(pos2);
+    // printf("\n");
 
-    // tu mozete doplnit testovaci kod
+    //uloha 3
+    // int x, y = 0;
+    // Position pos3 = {x, y};
+    // readFromStandardInput(&pos3);
+    // std::cout << pos3.x << " " << pos3.y << std::endl;
+
+    // uloha 4
+
+
 
     return 0;
 }
