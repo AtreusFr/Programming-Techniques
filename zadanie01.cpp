@@ -61,7 +61,7 @@ enum class Result {
         [in] position - pozicia, ktora bude vytlacena
 */
 void print(const Position *position) {
-    std::cout << "x: " << position->x << ", y: " << position->y;
+    std::cout << "x: " << position->x << ", y: " << position->y << endl;
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -71,7 +71,7 @@ void print(const Position *position) {
     Implementujte rovnaku funkcionalitu ako v prvom priklade. Rozdiel je len typ parametra funkcie.
 */
 void print(const Position &position) {
-    std::cout << "x: " << position.x << ", y: " << position.y;
+    std::cout << "x: " << position.x << ", y: " << position.y << endl;
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -90,6 +90,7 @@ void print(const Position &position) {
  */
 void readFromStandardInput(Position *position) {
     std::cin >> position->x >> position->y;
+    std::cout << "\n" ;
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -277,21 +278,20 @@ int main() {
     
     //uloha 1
     // Position pos1 = {10, 20};
-    // printf("Testove zadanie 1\n");
+    // std::cout << "Testove zadanie 1" << endl;
     // print(pos1);
-    // printf("\n");
     
     //uloha 2
     // Position pos2 = {20, 20};
-    // printf("Testove zadanie 2\n");
+    // std::cout << "Testove zadanie 2" << endl;
     // print(pos2);
-    // printf("\n");
+
 
     //uloha 3
-    // int x, y = 0;
-    // Position pos3 = {x, y};
-    // readFromStandardInput(&pos3);
-    // std::cout << pos3.x << " " << pos3.y << std::endl;
+    int x, y = 0;
+    Position pos3 = {x, y};
+    readFromStandardInput(&pos3);
+    std::cout << pos3.x << " " << pos3.y << std::endl;
 
     // uloha 4
 
