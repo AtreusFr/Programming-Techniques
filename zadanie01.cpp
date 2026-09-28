@@ -189,7 +189,21 @@ int numDigits(int value) {
         Vsimnite si pretazenie funkcie. Tento zdrojovy subor obsahuje 3 funkcie s nazvom 'print'.
 */
 void print(const Date *date, const char *format) {
-    // TODO
+    for (int i = 0; format[i] != '\0'; i++) {
+        if (format[i] == 'D') {
+            std::cout << date->day;
+        }
+        if (format[i] == 'M') {
+            std::cout << date->month;
+        }
+        if (format[i] == 'Y') {
+            std::cout << date->year;
+        }
+        if (format[i] != 'D' && format[i] != 'M' && format[i] != 'Y') {
+            std::cout << format[i];
+        }
+    }
+    std::cout << endl;
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -208,8 +222,11 @@ void print(const Date *date, const char *format) {
         Adresa na dynamicky alokovany datum, ktoreho obsah je dany parametrami
 */
 Date* create(int day, int month, int year) {
-    // TODO
-    return nullptr; // tento riadok zmente podla zadania, je tu len kvoli kompilacii
+    Date* newDate = new Date;
+    newDate->day = day;
+    newDate->month = month;
+    newDate->year = year;
+    return newDate;
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -227,7 +244,8 @@ Date* create(int day, int month, int year) {
         (*date) ma hodnotu 'nullptr'.
 */
 void destroy(Date **date) {
-    // TODO
+    delete *date;
+    *date = nullptr;
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -255,8 +273,19 @@ void destroy(Date **date) {
             - nepriestupne roky: 1500, 1700, 1800, 1900, 2100, 2200, 2300, 2500
 */
 bool isInLeapYear(const Date *date) {
-    // TODO
-    return false; // tento riadok zmente podla zadania, je tu len kvoli kompilacii
+    if (date->year % 4 == 0) {
+        if (date->year % 100 == 0) {
+            if (date->year % 400 == 0) {
+                return true;
+            } else {
+                return false;
+            }
+        } else {
+            return true;
+        }
+    } else {
+        return false;
+    }
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -320,6 +349,24 @@ int main() {
     // int value = 1234;
     // int result = numDigits(value);
     // std::cout << result << std::endl;
+
+    //uloha 6
+    // Date date = {2026, 4, 10};
+    // string str = {"D. M. Y,  Y"};
+    // print(&date, str.c_str());
+
+    // uloha 7
+    // Date* newDate = create(10, 4, 2020);
+    // std::cout << newDate << std::endl;
+
+    // uloha 8
+
+    //uloha 9
+    Date date = {2020, 4, 10};
+    bool isLeap = isInLeapYear(&date);
+    std::cout << isLeap << std::endl;
+
+
 
     return 0;
 }
