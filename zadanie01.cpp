@@ -61,7 +61,7 @@ enum class Result {
         [in] position - pozicia, ktora bude vytlacena
 */
 void print(const Position *position) {
-    std::cout << "x: " << position->x << ", y: " << position->y << endl;
+    std::cout << "x: " << position->x << ", y: " << position->y;
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -71,7 +71,7 @@ void print(const Position *position) {
     Implementujte rovnaku funkcionalitu ako v prvom priklade. Rozdiel je len typ parametra funkcie.
 */
 void print(const Position &position) {
-    std::cout << "x: " << position.x << ", y: " << position.y << endl;
+    std::cout << "x: " << position.x << ", y: " << position.y;
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -119,11 +119,11 @@ void readFromStandardInput(Position *position) {
 */
 int maximum(const int *data, std::size_t length, Result *result) {
     int max_value = INT_MIN;
+    if (length == 0) {
+        *result = Result::FAILURE;
+        return INT_MIN;
+    }
     for (int i = 0; i < length; i++) {
-        if (length == 0) {
-            *result = Result::FAILURE;
-            return INT_MIN;
-        }
         if (data[i] > max_value) {
             max_value = data[i];
         }
@@ -193,17 +193,16 @@ void print(const Date *date, const char *format) {
         if (format[i] == 'D') {
             std::cout << date->day;
         }
-        if (format[i] == 'M') {
+        else if (format[i] == 'M') {
             std::cout << date->month;
         }
-        if (format[i] == 'Y') {
+        else if (format[i] == 'Y') {
             std::cout << date->year;
         }
-        if (format[i] != 'D' && format[i] != 'M' && format[i] != 'Y') {
+        else {
             std::cout << format[i];
         }
     }
-    std::cout << endl;
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -363,9 +362,9 @@ int main() {
     // std::cout << result << std::endl;
 
     //uloha 6
-    // Date date = {2026, 4, 10};
-    // string str = {"D. M. Y,  Y"};
-    // print(&date, str.c_str());
+    Date date = {2026, 4, 10};
+    string str = {"D/M/Y"};
+    print(&date, str.c_str());
 
     // uloha 7
     // Date* newDate = create(10, 4, 2020);
