@@ -273,19 +273,7 @@ void destroy(Date **date) {
             - nepriestupne roky: 1500, 1700, 1800, 1900, 2100, 2200, 2300, 2500
 */
 bool isInLeapYear(const Date *date) {
-    if (date->year % 4 == 0) {
-        if (date->year % 100 == 0) {
-            if (date->year % 400 == 0) {
-                return true;
-            } else {
-                return false;
-            }
-        } else {
-            return true;
-        }
-    } else {
-        return false;
-    }
+    return (date->year % 400 == 0) || (date->year % 4 == 0 && date->year % 100 != 0);
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -386,7 +374,7 @@ int main() {
     // uloha 8
 
     //uloha 9
-    // Date date = {2020, 4, 10};
+    // Date date = {1900, 4, 10};
     // bool isLeap = isInLeapYear(&date);
     // std::cout << isLeap << std::endl;
 
@@ -394,6 +382,6 @@ int main() {
     // Date date = {20204, 235, 29};
     // bool isValidDate = isValid(&date);
     // std::cout << isValidDate << std::endl;
-    
+
     return 0;
 }
