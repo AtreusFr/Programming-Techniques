@@ -273,7 +273,7 @@ void destroy(Date **date) {
             - nepriestupne roky: 1500, 1700, 1800, 1900, 2100, 2200, 2300, 2500
 */
 bool isInLeapYear(const Date *date) {
-    return (date->year % 400 == 0) || (date->year % 4 == 0 && date->year % 100 != 0);
+    return (date->year % 4 == 0 && date->year % 100 != 0) || (date->year % 400 == 0);
 }
 
 //-------------------------------------------------------------------------------------------------
