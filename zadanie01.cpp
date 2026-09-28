@@ -310,8 +310,32 @@ bool isInLeapYear(const Date *date) {
         Rok v datume je kladne cislo
 */
 bool isValid(const Date *date) {
-    // TODO
-    return false; // tento riadok zmente podla zadania, je tu len kvoli kompilacii
+    if (date->month < 1 || date->month > 12) {
+        return false;
+    }
+    if (date->day < 1) {
+        return false;
+    }
+    if (date->month == 2) {
+        if (isInLeapYear(date)) {
+            if (date->day > 29) {
+                return false;
+            }
+        } else {
+            if (date->day > 28) {
+                return false;
+            }
+        }
+    } else if (date->month == 4 || date->month == 6 || date->month == 9 || date->month == 11) {
+        if (date->day > 30) {
+            return false;
+        }
+    } else {
+        if (date->day > 31) {
+            return false;
+        }
+    }
+    return true;
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -362,11 +386,14 @@ int main() {
     // uloha 8
 
     //uloha 9
-    Date date = {2020, 4, 10};
-    bool isLeap = isInLeapYear(&date);
-    std::cout << isLeap << std::endl;
+    // Date date = {2020, 4, 10};
+    // bool isLeap = isInLeapYear(&date);
+    // std::cout << isLeap << std::endl;
 
-
-
+    // uloha 10
+    // Date date = {20204, 235, 29};
+    // bool isValidDate = isValid(&date);
+    // std::cout << isValidDate << std::endl;
+    
     return 0;
 }
