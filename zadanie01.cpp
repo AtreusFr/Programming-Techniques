@@ -118,8 +118,18 @@ void readFromStandardInput(Position *position) {
         vstup: () => navratova hodnota: minimalna hodnota reprezentovatelna datovym typom 'int', result: 'Result::FAILURE'
 */
 int maximum(const int *data, std::size_t length, Result *result) {
-    // TODO
-    return INT_MIN; // tento riadok zmente podla zadania, je tu len kvoli kompilacii
+    int max_value = INT_MIN;
+    for (int i = 0; i < length; i++) {
+        if (length == 0) {
+            *result = Result::FAILURE;
+            return INT_MIN;
+        }
+        if (data[i] > max_value) {
+            max_value = data[i];
+        }
+    }
+    *result = Result::SUCCESS;
+    return max_value;
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -141,9 +151,16 @@ int maximum(const int *data, std::size_t length, Result *result) {
         - vstup: -500  => vystup: 4
 */
 int numDigits(int value) {
-    // TODO
-    return -1; // tento riadok zmente podla zadania, je tu len kvoli kompilacii
+    string s = to_string(value);
+    int count = 0;
+    for (int i = 0; i < s.length(); i++) {
+        if (isdigit(s[i]) || s[i] == '-') {
+            count++;
+        }
+    }
+    return count;
 }
+
 
 //-------------------------------------------------------------------------------------------------
 // 6. ULOHA (0.4 bodu)
@@ -288,14 +305,21 @@ int main() {
 
 
     //uloha 3
-    int x, y = 0;
-    Position pos3 = {x, y};
-    readFromStandardInput(&pos3);
-    std::cout << pos3.x << " " << pos3.y << std::endl;
+    // int x, y = 0;
+    // Position pos3 = {x, y};
+    // readFromStandardInput(&pos3);
+    // std::cout << pos3.x << " " << pos3.y << std::endl;
 
     // uloha 4
+    // int data[] = {-5, -2, -10};
+    // Result result;
+    // int max = maximum(data, 3, &result);
+    // std::cout << max << std::endl;
 
-
+    // uloha 5
+    // int value = 1234;
+    // int result = numDigits(value);
+    // std::cout << result << std::endl;
 
     return 0;
 }
