@@ -393,8 +393,19 @@ bool isPalindrome(const List *list) {
 */
 
 int sumNodes(const List *list, const size_t n) {
-    // TODO
-    return -1; // tento riadok zmente podla zadania, je tu len kvoli kompilacii
+    if (n == 0) {
+        return 0;
+    }
+    int number = n;
+
+    int sum = 0;
+    Node *current = list->first;
+
+    for(Node *current = list->first; current != nullptr && number > 0; current = current->next) {
+        sum += current->data;
+        number--;
+    }
+    return sum;
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -570,6 +581,15 @@ int main() {
     // appendNode(&list, 2);
     // appendNode(&list, 1);
     // isPalindrome(&list) ? cout << "true" << endl : cout << "false" << endl;
+
+    //uloha 7
+    // List list = {};
+    // appendNode(&list, 1);
+    // appendNode(&list, 2);
+    // appendNode(&list, 3);
+
+    // int sum = sumNodes(&list, 3);
+    // cout << sum << endl;
 
     // return 0;
 }
