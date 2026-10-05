@@ -324,8 +324,45 @@ void removeLastNode(List *list) {
 */
 
 bool isPalindrome(const List *list) {
-    // TODO
-    return false; // tento riadok zmente podla zadania, je tu len kvoli kompilacii
+    if (list->first == nullptr) {
+        return true;
+    }
+
+    int len = 0;
+    Node *current = list->first;
+
+    while (current != nullptr) {
+        len++;
+        current = current->next;
+    }
+
+    int *values = new int[len];
+
+
+    current = list->first;
+
+    for (int i = 0; i < len; i++) {
+        values[i] = current->data;
+        current = current->next;
+    }
+
+    int left = 0;
+    int right = len - 1;
+
+    while (left < right) {
+        if (values[left] != values[right]) {
+            delete[] values;
+            return false;
+        }
+
+        left++;
+        right--;
+    }
+
+    delete[] values;
+    return true;
+
+
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -527,5 +564,12 @@ int main() {
     // }
     // cout << endl;
 
-    return 0;
+    //uloha 6
+    // List list = {};
+    // appendNode(&list, 1);
+    // appendNode(&list, 2);
+    // appendNode(&list, 1);
+    // isPalindrome(&list) ? cout << "true" << endl : cout << "false" << endl;
+
+    // return 0;
 }
