@@ -234,8 +234,17 @@ void insertNode(List *sortedList, const int val) {
 */
 
 List *joinLists(List *list1, List *list2) {
-    // TODO
-    return nullptr; // tento riadok zmente podla zadania, je tu len kvoli kompilacii
+    List *newList = new List;
+    newList->first = nullptr;
+
+    for (Node *current = list1->first; current != nullptr; current = current->next) {
+        appendNode(newList, current->data);
+    }
+    for (Node *current = list2->first; current != nullptr; current = current->next) {
+        appendNode(newList, current->data);
+    }
+
+    return newList;
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -475,6 +484,17 @@ int main() {
     // insertNode(sortedList, 2);
 
     // for (Node *current = sortedList->first; current != nullptr; current = current->next) {
+    //     cout << current->data << " ";
+    // }
+    // cout << endl;
+
+    //Uloha 4
+    // List list1 = {};
+
+    // List list2 = {};
+
+    // List *joinedList = joinLists(&list1, &list2);
+    // for (Node *current = joinedList->first; current != nullptr; current = current->next) {
     //     cout << current->data << " ";
     // }
     // cout << endl;
