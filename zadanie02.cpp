@@ -189,7 +189,16 @@ List *createList(const ListData *listData) {
 */
 
 void insertNode(List *sortedList, const int val) {
-    // TODO
+    appendNode(sortedList, val);
+
+    for (Node *current = sortedList->first; current != nullptr; current = current->next) {
+        for (Node *nextNode = current->next; nextNode != nullptr; nextNode = nextNode->next) {
+            if (current->data > nextNode->data) {
+                std::swap(current->data, nextNode->data);
+            }
+        }
+    }
+    
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -456,6 +465,19 @@ int main() {
     // for (Node *now = list->first; now != nullptr; now = now->next) {
     //     cout << now->data << endl;
     // }
+
+    //uloha 3
+    // int arr[3] = {1, 3, 5};
+    // ListData listData = {arr, 3};
+    // List *sortedList = createList(&listData);
+
+    // insertNode(sortedList, 4);
+    // insertNode(sortedList, 2);
+
+    // for (Node *current = sortedList->first; current != nullptr; current = current->next) {
+    //     cout << current->data << " ";
+    // }
+    // cout << endl;
 
     return 0;
 }
