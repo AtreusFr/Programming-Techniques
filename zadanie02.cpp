@@ -272,7 +272,22 @@ List *joinLists(List *list1, List *list2) {
 */
 
 void removeLastNode(List *list) {
-    // TODO
+    if (list->first == nullptr) {
+        return;
+    }
+
+    if(list->first->next == nullptr) {
+        delete list->first;
+        list->first = nullptr;
+        return;
+    }
+
+    Node *current = list->first;
+    while (current->next->next != nullptr) {
+        current = current->next;
+    }
+    delete current->next;
+    current->next = nullptr;
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -495,6 +510,19 @@ int main() {
 
     // List *joinedList = joinLists(&list1, &list2);
     // for (Node *current = joinedList->first; current != nullptr; current = current->next) {
+    //     cout << current->data << " ";
+    // }
+    // cout << endl;
+
+    //Uloha 5
+    // List list = {};
+    // appendNode(&list, 1);
+    // appendNode(&list, 13453);
+    // appendNode(&list, 3);
+    // appendNode(&list, 9000);
+
+    // removeLastNode(&list);
+    // for (Node *current = list.first; current != nullptr; current = current->next) {
     //     cout << current->data << " ";
     // }
     // cout << endl;
