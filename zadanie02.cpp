@@ -489,8 +489,12 @@ bool contains(const List *list1, const List *list2) {
 */
 
 List *deepCopyList(const List *list) {
-    // TODO
-    return nullptr; // tento riadok zmente podla zadania, je tu len kvoli kompilacii
+    List *cpList = new List;
+    
+    for (Node *current = list->first; current != nullptr; current = current->next) {
+        appendNode(cpList, current->data);
+    }
+    return cpList;
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -614,5 +618,18 @@ int main() {
     // appendNode(&list1, 3);
     // contains(&list1, &list2) ? cout << "true" << endl : cout << "false" << endl;
 
-    // return 0;
+    //uloha 9
+    // List list = {};
+    // appendNode(&list, 1);
+    // appendNode(&list, 2);
+    // appendNode(&list, 234);
+    // appendNode(&list, 8569045);
+
+    // List *copiedList = deepCopyList(&list);
+    // for (Node *current = copiedList->first; current != nullptr; current = current->next) {
+    //     cout << current->data << " ";
+    // }
+    // cout << endl;
+
+    return 0;
 }
