@@ -524,8 +524,19 @@ List *deepCopyList(const List *list) {
 */
 
 Node *findLastNodeOccurrence(const List *list, const int val) {
-    // TODO
-    return nullptr; // tento riadok zmente podla zadania, je tu len kvoli kompilacii
+    for (Node *current = list->first; current != nullptr; current = current->next) {
+        if (current->data == val) {
+            Node *last = current;
+            while (current != nullptr) {
+                if (current->data == val) {
+                    last = current;
+                }
+                current = current->next;
+            }
+            return last;
+        }
+    }
+    return nullptr;
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -630,6 +641,14 @@ int main() {
     //     cout << current->data << " ";
     // }
     // cout << endl;
+
+    //uloha 10
+    List list = {};
+    appendNode(&list, 1);
+    appendNode(&list, 2);
+    appendNode(&list, 3);
+
+    cout << (findLastNodeOccurrence(&list, 2)) << endl;
 
     return 0;
 }
