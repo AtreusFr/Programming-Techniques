@@ -643,12 +643,12 @@ int main() {
     // cout << endl;
 
     //uloha 10
-    List list = {};
-    appendNode(&list, 1);
-    appendNode(&list, 2);
-    appendNode(&list, 3);
+    // List list = {};
+    // appendNode(&list, 1);
+    // appendNode(&list, 2);
+    // appendNode(&list, 3);
 
-    cout << (findLastNodeOccurrence(&list, 2)) << endl;
+    // cout << (findLastNodeOccurrence(&list, 2)) << endl;
 
     return 0;
 }
