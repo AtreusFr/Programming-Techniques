@@ -490,6 +490,7 @@ bool contains(const List *list1, const List *list2) {
 
 List *deepCopyList(const List *list) {
     List *cpList = new List;
+    cpList->first = nullptr;
     
     for (Node *current = list->first; current != nullptr; current = current->next) {
         appendNode(cpList, current->data);
