@@ -441,8 +441,22 @@ int sumNodes(const List *list, const size_t n) {
 */
 
 bool contains(const List *list1, const List *list2) {
-    // TODO
-    return false; // tento riadok zmente podla zadania, je tu len kvoli kompilacii
+
+    for (Node *list2_current = list2->first; list2_current != nullptr; list2_current = list2_current->next) {
+        bool found = false;
+        
+        for (Node *list1_current = list1->first; list1_current != nullptr; list1_current = list1_current->next) {
+            if (list2_current->data == list1_current->data) {
+                found = true;
+                break;
+            }
+        }
+        if (!found) {
+            return false;
+        }
+
+    }
+    return true;
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -590,6 +604,15 @@ int main() {
 
     // int sum = sumNodes(&list, 3);
     // cout << sum << endl;
+
+    //uloha 8
+    // List list1 = {};
+    // List list2 = {};
+
+    // appendNode(&list1, 1);
+    // appendNode(&list1, 2);
+    // appendNode(&list1, 3);
+    // contains(&list1, &list2) ? cout << "true" << endl : cout << "false" << endl;
 
     // return 0;
 }
