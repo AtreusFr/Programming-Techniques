@@ -219,12 +219,12 @@ int main() {
     // cout << endl;
 
     //uloha 2
-    const char *mena[] = {"Juraj", "Anabela", "Peter", "Andrej", nullptr};
-    insertionSort(mena);
-    for (int i = 0; mena[i] != nullptr; i++) {
-        cout << mena[i] << " ";
-    }
-    cout << endl;
+    // const char *mena[] = {"Juraj", "Anabela", "Peter", "Andrej", nullptr};
+    // insertionSort(mena);
+    // for (int i = 0; mena[i] != nullptr; i++) {
+    //     cout << mena[i] << " ";
+    // }
+    // cout << endl;
     
 
 
