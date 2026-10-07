@@ -103,7 +103,16 @@ void insertionSort(int *data, const size_t length) {
         Na porovnanie obsahu textovych retazcov vyuzite prislusnu funkciu zo standardnej kniznice.
 */
 void insertionSort(const char *data[]) {
-    // TODO
+    for (int i = 0; data[i] != nullptr; i++) {
+        const char *k = data[i];
+        int j = i - 1;
+
+        while (j >= 0 && strcmp(data[j], k) < 0) {
+            data[j + 1] = data[j];
+            j--;
+        }
+        data[j + 1] = k;
+    }
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -202,12 +211,21 @@ void mergeSort(int *data, const size_t length) {
 
 int main() {
     //uloha 1
-    int arr[] = {1, 2, 3, 4, 5, 6, 7, 8};
-    insertionSort(arr, 8);
-    for (int i = 0; i < 8; i++) {
-        cout << arr[i] << " ";
+    // int arr[] = {1, 2, 3, 4, 5, 6, 7, 8};
+    // insertionSort(arr, 8);
+    // for (int i = 0; i < 8; i++) {
+    //     cout << arr[i] << " ";
+    // }
+    // cout << endl;
+
+    //uloha 2
+    const char *mena[] = {"Juraj", "Anabela", "Peter", "Andrej", nullptr};
+    insertionSort(mena);
+    for (int i = 0; mena[i] != nullptr; i++) {
+        cout << mena[i] << " ";
     }
     cout << endl;
+    
 
 
     return 0;
