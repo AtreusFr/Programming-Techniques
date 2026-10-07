@@ -64,7 +64,7 @@ void insertionSort(int *data, const size_t length) {
         int j = i - 1;
 
         while (j >= 0 && data[j] < k) {
-            data[j] = data[j + 1];
+            data[j + 1] = data[j];
             j--;
         }
         data[j + 1] = k;
@@ -202,23 +202,12 @@ void mergeSort(int *data, const size_t length) {
 
 int main() {
     //uloha 1
-    Node *node1 = new Node{2, nullptr};
-    Node *node2 = new Node{1, node1};
-    Node *node3 = new Node{3, node2};
-    Node *node4 = new Node{5, node3};
-    Node *node5 = new Node{4, node4};
-    Node *node6 = new Node{8, node5};
-    Node *node7 = new Node{6, node6};
-    Node *node8 = new Node{7, node7};
-    List *list = new List{node7};
-
-    insertionSort(list);
-
-    for (Node *current = list->first; current != nullptr; current = current->next) {
-        cout << current->data << " ";
+    int arr[] = {1, 2, 3, 4, 5, 6, 7, 8};
+    insertionSort(arr, 8);
+    for (int i = 0; i < 8; i++) {
+        cout << arr[i] << " ";
     }
     cout << endl;
-
 
 
     return 0;
