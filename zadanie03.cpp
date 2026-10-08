@@ -136,7 +136,37 @@ void insertionSort(const char *data[]) {
         vstup: prazdny zoznam, vystup: prazdny zoznam
 */
 void insertionSort(List * list) {
-    // TODO
+    int size = 0;
+    for(Node *node = list->first; node != nullptr; node = node->next) {
+        size++;
+    }
+
+    int* arr = new int[size];
+    int i = 0;
+
+    for (Node *current = list->first; current != nullptr; current = current->next) {
+        arr[i] = current->data;
+        i++;
+    }
+
+    for (int j = 0; j < size; j++) {
+        int k = arr[j];
+        int p = j - 1;
+
+        while(p >= 0 && arr[p] < k ) {
+            arr[p + 1] = arr[p];
+            p--;
+        }
+        arr[p + 1] = k;
+    }
+
+    int c = 0;
+    for (Node *current = list->first; current != nullptr; current = current->next) {
+        current->data = arr[c];
+        c++;
+    }
+
+    delete[] arr;
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -226,7 +256,26 @@ int main() {
     // }
     // cout << endl;
     
+    //uloha 3
+    // vstup: 2->1->3,        vystup: 3->2->1
+    // vstup: 1->2->2->1,     vystup: 2->2->1->1
+    // vstup: prazdny zoznam, vystup: prazdny zoznam
+    // List *list = new List();
+    // Node *node1 = new Node{1, nullptr};
+    // Node *node2 = new Node{2, node1};
+    // Node *node3 = new Node{2, node2};
+    // Node *node4 = new Node{1, node3};
+    // Node *node5 = new Node{4, node4};
+    // Node *node6 = new Node{3, node5};
+    // Node *node7 = new Node{6, node6};
+    // Node *node8 = new Node{7, node7};
+    // list->first = node4;
 
+    // insertionSort(list);
+    // for (Node *current = list->first; current != nullptr; current = current->next) {
+    //     cout << current->data << " ";
+    // }
+    // cout << endl;  
 
     return 0;
 }
