@@ -255,6 +255,11 @@ int main() {
     //     cout << mena[i] << " ";
     // }
     // cout << endl;
+
+    //uloha 3
+
+    cout << "Zadanie 3" << endl;
+    cout << "Привет Пап как дела ?" << endl;
     
     //uloha 3
     // vstup: 2->1->3,        vystup: 3->2->1
