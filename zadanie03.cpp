@@ -136,37 +136,33 @@ void insertionSort(const char *data[]) {
         vstup: prazdny zoznam, vystup: prazdny zoznam
 */
 void insertionSort(List * list) {
-    int size = 0;
-    for(Node *node = list->first; node != nullptr; node = node->next) {
-        size++;
+    if (list->first == nullptr) {
+        return;
     }
 
-    int* arr = new int[size];
-    int i = 0;
+    Node* sorted = nullptr;
+    Node* current = list->first;
 
-    for (Node *current = list->first; current != nullptr; current = current->next) {
-        arr[i] = current->data;
-        i++;
-    }
+    while (current != nullptr) {
+        Node* next = current->next;
 
-    for (int j = 0; j < size; j++) {
-        int k = arr[j];
-        int p = j - 1;
-
-        while(p >= 0 && arr[p] < k ) {
-            arr[p + 1] = arr[p];
-            p--;
+        if (sorted == nullptr || sorted->data <= current->data) {
+            current->next = sorted;
+            sorted = current;
+        } else {
+            Node* temp = sorted;
+            while (temp->next != nullptr && temp->next->data > current->data) {
+                temp = temp->next;
+            }
+            current->next = temp->next;
+            temp->next = current;
         }
-        arr[p + 1] = k;
+
+        
+        current = next;
     }
 
-    int c = 0;
-    for (Node *current = list->first; current != nullptr; current = current->next) {
-        current->data = arr[c];
-        c++;
-    }
-
-    delete[] arr;
+    list->first = sorted;
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -260,7 +256,7 @@ void mergeSort(int *data, const size_t length) {
     }
 
     int* temp = new int[length];
-    
+
     for (int i = 0; i < length; i++) {
         temp[i] = data[i];
     }
@@ -327,12 +323,12 @@ int main() {
     // cout << endl;    
 
     //uloha 5
-    int arr[] = {5, 2, 8, 1, 9, 3};
-    mergeSort(arr, 6);
-    for (int i = 0; i < 6; i++) {
-        cout << arr[i] << " ";
-    }
-    cout << endl;
+    // int arr[] = {5, 2, 8, 1, 9, 3};
+    // mergeSort(arr, 6);
+    // for (int i = 0; i < 6; i++) {
+    //     cout << arr[i] << " ";
+    // }
+    // cout << endl;
 
     return 0;
 }
