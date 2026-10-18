@@ -158,7 +158,7 @@ void insertionSort(List * list) {
             temp->next = current;
         }
 
-        
+
         current = next;
     }
 
@@ -250,6 +250,18 @@ void mergeNeighbours(int *output, const int *input, const size_t low, const size
         - v tejto funkcii zabezpecte vytvorenie a kopirovanie dat do pomocneho pola,
         - vytvorte a zavolajte rekurzivnu funkciu, v ktorej implementujete hlavnu cast algoritmu merge sort.
 */
+
+void helpfunk(int *data, int *temp, int low, int high) {
+    if (high - low <= 1) {
+        return;
+    }
+
+    int mid = (low + high) / 2;
+
+    helpfunk(temp, data, low, mid);
+    helpfunk(temp, data, mid, high);
+    mergeNeighbours(data, temp, low, mid, high);
+}
 void mergeSort(int *data, const size_t length) {
     if (length <= 1) {
         return;
@@ -261,10 +273,7 @@ void mergeSort(int *data, const size_t length) {
         temp[i] = data[i];
     }
 
-    int mid = length / 2;
-    mergeSort(temp, mid);
-    mergeSort(temp + mid, length - mid);
-    mergeNeighbours(data, temp, 0, mid, length);
+    helpfunk(data, temp, 0, length);
 
     delete[] temp;
 }
