@@ -200,7 +200,32 @@ void insertionSort(List * list) {
         output po vykonani funkcie:    (20, 20, 20, 20,  8,  7,  5,  4,  2,  2,  1,  0, 20, 20, 20, 20)
 */
 void mergeNeighbours(int *output, const int *input, const size_t low, const size_t middle, const size_t high) {
-    // TODO
+    int i = low;
+    int j = middle;
+    int k = low;
+
+    while (i < middle && j < high) {
+        if (input[i] >= input[j]) {
+            output[k] = input[i];
+            i++;
+        } else {
+            output[k] = input[j];
+            j++;
+        }
+        k++;
+    }
+
+    while (i < middle) {
+        output[k] = input[i];
+        i++;
+        k++;
+    }
+
+    while (j < high) {
+        output[k] = input[j];
+        j++;
+        k++;
+    }
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -230,7 +255,21 @@ void mergeNeighbours(int *output, const int *input, const size_t low, const size
         - vytvorte a zavolajte rekurzivnu funkciu, v ktorej implementujete hlavnu cast algoritmu merge sort.
 */
 void mergeSort(int *data, const size_t length) {
-    // TODO
+    if (length <= 1) {
+        return;
+    }
+
+    int* temp = new int[length];
+    for (int i = 0; i < length; i++) {
+        temp[i] = data[i];
+    }
+
+    int mid = length / 2;
+    mergeSort(temp, mid);
+    mergeSort(temp + mid, length - mid);
+    mergeNeighbours(data, temp, 0, mid, length);
+
+    delete[] temp;
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -275,7 +314,24 @@ int main() {
     // for (Node *current = list->first; current != nullptr; current = current->next) {
     //     cout << current->data << " ";
     // }
-    // cout << endl;  
+    // cout << endl; 
+    
+    //uloha 4
+    // int input[] = {10, 10, 10, 10, 7, 5, 2, 0, 8, 4, 2, 1, 10, 10, 10, 10};
+    // int output[] = {20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20};
+    // mergeNeighbours(output, input, 4, 8, 12);
+    // for (int i = 0; i < 16; i++) {
+    //     cout << output[i] << " ";
+    // }
+    // cout << endl;    
+
+    //uloha 5
+    int arr[] = {5, 2, 8, 1, 9, 3};
+    mergeSort(arr, 6);
+    for (int i = 0; i < 6; i++) {
+        cout << arr[i] << " ";
+    }
+    cout << endl;
 
     return 0;
 }
