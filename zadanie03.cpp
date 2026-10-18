@@ -260,6 +260,7 @@ void mergeSort(int *data, const size_t length) {
     }
 
     int* temp = new int[length];
+    
     for (int i = 0; i < length; i++) {
         temp[i] = data[i];
     }
