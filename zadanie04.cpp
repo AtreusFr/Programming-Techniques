@@ -97,7 +97,15 @@ void bubbleSort(int *data, const size_t length) {
         Weight baliky[] = {{.product = 10, .packing = 1}, {.product = 20, .packing = 2}, {.product = 5, .packing = 2}};
 */
 void bubbleSort(Weight *data, const size_t length) {
-    // TODO
+    for (int i = 0; i < length; i++) {
+        for (int j = 0; j < length - 1; j++) {
+            if ((data[j].product + data[j].packing) < (data[j + 1].product + data[j + 1].packing)) {
+                Weight temp = data[j];
+                data[j] = data[j + 1];
+                data[j + 1] = temp;
+            }
+        }
+    }
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -135,8 +143,18 @@ void bubbleSort(Weight *data, const size_t length) {
         data: (10, 20, 1000, 30, 40),                         low: 2, high: 3 -> return 2
 */
 size_t getPivotIndex(const int *data, const size_t low, const size_t high) {
-    // TODO
-    return ~0; // tento riadok zmente podla zadania, tu je len kvoli kompilacii
+    int mid = (low + high) / 2;
+    int a = data[low];
+    int b = data[mid];
+    int c = data[high - 1];
+
+    if ((a <= b && b <= c) || (c <= b && b <= a)) {
+        return mid;
+    } else if ((b <= a && a <= c) || (c <= a && a <= b)) {
+        return low;
+    } else {
+        return high - 1;
+    }
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -216,6 +234,22 @@ int main() {
     //     cout << data[i] << " ";
     // }
     // cout << endl;
+
+    //uloha 2
+    // Weight baliky[] = {{.product = 10, .packing = 100}, {.product = 20, .packing = 2}, {.product = 5, .packing = 2}};
+    // size_t length = sizeof(baliky) / sizeof(baliky[0]);
+    // bubbleSort(baliky, length);
+    // for (int i = 0; i < length; i++) {
+    //     cout << "(" << baliky[i].product << ", " << baliky[i].packing << ") ";
+    // }
+    // cout << endl;    
+
+    //uloha 3
+    // int data[] = {10, 20, 2000, 30, 1000, 40, 5000, 50, 60, 70};
+    // size_t low = 2;
+    // size_t high = 7;
+    // size_t pivotIndex = getPivotIndex(data, low, high);
+    // cout << " index: " << pivotIndex << endl;
 
 
     return 0;
