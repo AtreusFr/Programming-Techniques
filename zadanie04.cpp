@@ -191,8 +191,18 @@ size_t getPivotIndex(const int *data, const size_t low, const size_t high) {
             vystup: data: (10, 20, 50, 60, 70, 50, 30, 40, 80, 90), return 5
 */
 size_t partition(int *data, const size_t pivot, const size_t low, const size_t high) {
-    // TODO
-    return ~0; // tento riadok zmente podla zadania, tu je len kvoli kompilacii
+    int index = data[pivot];
+    std::swap(data[pivot], data[high - 1]); 
+    size_t storeIndex = low;
+
+    for (size_t i = low; i < high - 1; ++i) {
+        if (data[i] >= index) { 
+            std::swap(data[i], data[storeIndex]);
+            ++storeIndex;
+        }
+    }
+    std::swap(data[storeIndex], data[high - 1]); 
+    return storeIndex;
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -215,7 +225,12 @@ size_t partition(int *data, const size_t pivot, const size_t low, const size_t h
         data: (1, 2, 3, 4, 5, 6, 7, 8, 9), low: 2, high: 7 -> data: (1, 2, 7, 6, 5, 4, 3, 8, 9)
 */
 void quickSort(int *data, const size_t low, const size_t high) {
-    // TODO
+    if (low < high) {
+        size_t pivotIndex = getPivotIndex(data, low, high);
+        size_t newPivotIndex = partition(data, pivotIndex, low, high);
+        quickSort(data, low, newPivotIndex);
+        quickSort(data, newPivotIndex + 1, high);
+    }
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -251,6 +266,25 @@ int main() {
     // size_t pivotIndex = getPivotIndex(data, low, high);
     // cout << " index: " << pivotIndex << endl;
 
+    //uloha 4
+    // int data[] = {10, 20, 2000, 30, 1000, 40, 5000, 50, 60, 70};
+    // size_t low = 2;
+    // size_t high = 7;
+    // quickSort(data, low, high);
+    // for (int i = 0; i < 10; i++) {
+    //     cout << data[i] << " ";
+    // }
+    // cout << endl;
+
+    //uloha 5
+    // int data[] = {1, 2, 3, 4, 5, 6, 7, 8, 9};
+    // size_t low = 2;
+    // size_t high = 7;
+    // quickSort(data, low, high);
+    // for (int i = 0; i < 9; i++) {
+    //     cout << data[i] << " ";
+    // }
+    // cout << endl;
 
     return 0;
 }
