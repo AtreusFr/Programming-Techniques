@@ -192,16 +192,16 @@ size_t getPivotIndex(const int *data, const size_t low, const size_t high) {
 */
 size_t partition(int *data, const size_t pivot, const size_t low, const size_t high) {
     int index = data[pivot];
-    std::swap(data[pivot], data[high - 1]); 
+    swap(data[pivot], data[high - 1]); 
     size_t storeIndex = low;
 
     for (size_t i = low; i < high - 1; ++i) {
         if (data[i] >= index) { 
-            std::swap(data[i], data[storeIndex]);
+            swap(data[i], data[storeIndex]);
             ++storeIndex;
         }
     }
-    std::swap(data[storeIndex], data[high - 1]); 
+    swap(data[storeIndex], data[high - 1]); 
     return storeIndex;
 }
 
