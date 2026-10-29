@@ -1,5 +1,5 @@
 /*
-Meno a priezvisko:
+Meno a priezvisko: Artemii Gurin
 
 POKYNY:
 (1)  Implementujte funkcie tak, aby splnali popis pri ich deklaraciach.
@@ -55,7 +55,16 @@ using namespace std;
 */
 void siftUp(int data[], const size_t addIndex)
 {
-    // TODO
+    int i = addIndex;
+    while (i > 0) {
+        int parent = (i - 1) / 2;
+        if (data[i] > data[parent]) {
+            break;
+        }
+
+        swap(data[i], data[parent]);
+        i = parent;
+    }
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -83,7 +92,9 @@ void siftUp(int data[], const size_t addIndex)
 */
 void buildHeapSiftUp(int data[], const size_t length)
 {
-    // TODO
+    for (int i = 0; i < length; i++) {
+        siftUp(data, i);
+    }
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -117,7 +128,22 @@ void buildHeapSiftUp(int data[], const size_t length)
 */
 void siftDown(int data[], const size_t topIndex, const size_t length)
 {
-    // TODO
+    for(int i = topIndex; i < length; i++) {
+        int leftchild = 2 * i + 1;
+        int rightchild = 2 * i + 2;
+        int small = topIndex;
+        
+        if(data[leftchild] < data[rightchild] && data[leftchild] < data[i]) {
+            small = data[leftchild];
+        }
+
+        if(data[rightchild] < data[leftchild] && data[rightchild] < data [i]) {
+            small = data[rightchild];
+        }
+
+        swap(data[i], small);
+        i = small;
+    }
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -184,7 +210,34 @@ void heapSort(int data[], const size_t length)
 
 int main() {
 
-    // tu mozete doplnit testovaci kod
+    //uloha 1
+    // int data[13] = {2, 4, 10, 7, 1, 2, 5, 0, 3, -1, 11, 12, 1}; 
+    // int addIndex = 4;
+    // siftUp(data, addIndex);
+    // for (int i = 0; i < 13; i++) {
+    //     cout << data[i] << " ";
+    // }
+    // cout << endl;
 
+
+    //uloha 2
+    // int data[11] = {7, 2, 1, 2, 8, 5, 3, 4, 2, 2, 6}; 
+    // size_t length = 11;
+    // buildHeapSiftUp(data, length);
+    
+    // for(int i = 0; i < length; i++) {
+    //     cout << data[i] << " ";  
+    // }
+    // cout << endl;
+
+    //uloha 3
+    int data[11] = {7, 2, 1, 2, 8, 5, 3, 4, 2, 2, 6}; 
+    size_t length = 11;
+    buildHeapSiftUp(data, length);
+    
+    for(int i = 0; i < length; i++) {
+        cout << data[i] << " ";  
+    }
+    cout << endl;
     return 0;
 }
