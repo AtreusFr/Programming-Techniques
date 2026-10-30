@@ -32,7 +32,7 @@ using namespace std;
 
     PARAMETRE:
         [in, out] data - pole, ktoreho prva cast tvori heap, do ktoreho funkcia prida novy prvok
-        [in] addIndex - index prvku v 'data', ktory funkcia prida do heap-u (preusporiadanim prvkov)
+        [in] addIndex - i prvku v 'data', ktory funkcia prida do heap-u (preusporiadanim prvkov)
 
     VSTUPNE PODMIENKY:
         'data' ukazuje na platne pole s dlzkou minimalne 'addIndex+1'
@@ -101,13 +101,13 @@ void buildHeapSiftUp(int data[], const size_t length)
 // 3. ULOHA (0.8 bodu)
 //-------------------------------------------------------------------------------------------------
 /*
-    Funkcia opravi cast heap-u (podstrom, ktoreho koren ma index 'topIndex').
+    Funkcia opravi cast heap-u (podstrom, ktoreho koren ma i 'topIndex').
     Verzia heap-u je Min-heap.
     Pouzite algoritmus sift down.
 
     PARAMETRE:
         [in, out] data - pole, v ktorom funkcia opravi cast heapu preusporiadanim prvkov
-        [in] topIndex - index korena podstromu (casti heapu), ktory sa ma opravit
+        [in] topIndex - i korena podstromu (casti heapu), ktory sa ma opravit
         [in] length - pocet prvkov pola
 
     VSTUPNE PODMIENKY:
@@ -117,7 +117,7 @@ void buildHeapSiftUp(int data[], const size_t length)
         'length' moze mat lubovolnu hodnotu
 
     VYSTUPNE PODMIENKY:
-        Podstrom, ktoreho koren ma index 'topIndex', splna podmienku heap.
+        Podstrom, ktoreho koren ma i 'topIndex', splna podmienku heap.
 
     PRIKLADY:
         vstup:  data = (55, 20, 10, 30, 40, 50, 60, 70, 80, 90, 100, 110, 120, 130, 140), topIndex = 0, length = 15
@@ -131,17 +131,21 @@ void siftDown(int data[], const size_t topIndex, const size_t length)
     for(int i = topIndex; i < length; i++) {
         int leftchild = 2 * i + 1;
         int rightchild = 2 * i + 2;
-        int small = topIndex;
+        int small = i;
         
-        if(data[leftchild] < data[rightchild] && data[leftchild] < data[i]) {
-            small = data[leftchild];
+        if(leftchild < length && data[leftchild] < data[small]) {
+            small = leftchild;
         }
 
-        if(data[rightchild] < data[leftchild] && data[rightchild] < data [i]) {
-            small = data[rightchild];
+        if(rightchild < length && data[rightchild] < data[small]) {
+            small = rightchild;
         }
 
-        swap(data[i], small);
+        if(small == i) {
+            break;
+        }
+
+        swap(data[i], data[small]);
         i = small;
     }
 }
@@ -171,7 +175,9 @@ void siftDown(int data[], const size_t topIndex, const size_t length)
 */
 void buildHeapSiftDown(int data[], const size_t length)
 {
-    // TODO
+    for (int i = length / 2 - 1; i >= 0; i--) {
+        siftDown(data, i, length);
+    }
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -199,7 +205,12 @@ void buildHeapSiftDown(int data[], const size_t length)
 */
 void heapSort(int data[], const size_t length)
 {
-    // TODO
+    buildHeapSiftDown(data, length);
+
+    for (int i = length - 1; i > 0; i--) {
+        swap(data[0], data[i]);
+        siftDown(data, 0, i);
+    }
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -231,13 +242,23 @@ int main() {
     // cout << endl;
 
     //uloha 3
-    int data[11] = {7, 2, 1, 2, 8, 5, 3, 4, 2, 2, 6}; 
-    size_t length = 11;
-    buildHeapSiftUp(data, length);
-    
-    for(int i = 0; i < length; i++) {
-        cout << data[i] << " ";  
-    }
-    cout << endl;
+    // int data[15] = {55, 20, 10, 30, 40, 50, 60, 70, 80, 90, 100, 110, 120, 130, 140};
+    // size_t length = 15;
+    // size_t topIndex = 0;
+    // siftDown(data, topIndex, length);
+
+    // size_t count = 1;
+    // size_t i = 0;
+
+    // while (i < length) {
+
+    //     for (size_t j = 0; j < count && i < length; j++) {
+    //         cout << data[i] << " ";
+    //         i++;
+    //     }
+
+    //     cout << endl;
+    //     count *= 2;
+    // }
     return 0;
 }
