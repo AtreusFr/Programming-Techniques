@@ -128,7 +128,9 @@ void buildHeapSiftUp(int data[], const size_t length)
 */
 void siftDown(int data[], const size_t topIndex, const size_t length)
 {
-    for(int i = topIndex; i < length; i++) {
+    int i = topIndex;
+
+    while (true) {
         int leftchild = 2 * i + 1;
         int rightchild = 2 * i + 2;
         int small = i;
@@ -175,7 +177,9 @@ void siftDown(int data[], const size_t topIndex, const size_t length)
 */
 void buildHeapSiftDown(int data[], const size_t length)
 {
-    for (int i = length / 2 - 1; i >= 0; i--) {
+    int parent = length / 2 - 1;
+
+    for (int i = parent; i >= 0; i--) {
         siftDown(data, i, length);
     }
 }
@@ -260,5 +264,24 @@ int main() {
     //     cout << endl;
     //     count *= 2;
     // }
+    
+    //uloha 4
+    // int data[11] = {7, 2, 1, 2, 8, 5, 3, 4, 2, 2, 6}; 
+    // size_t length = 11;
+    // buildHeapSiftDown(data, length);
+    // for(int i = 0; i < length; i++) {
+    //     cout << data[i] << " ";  
+    // }
+    // cout << endl;
+
+    //uloha 5 
+    int data[11] = {7, 2, 1, 2, 8, 5, 3, 4, 2, 2, 6}; 
+    size_t length = 11;
+    heapSort(data, length);
+    for(int i = 0; i < length; i++) {
+        cout << data[i] << " "; 
+    }
+    cout << endl;    
+
     return 0;
 }
