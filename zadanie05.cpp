@@ -275,13 +275,13 @@ int main() {
     // cout << endl;
 
     //uloha 5 
-    int data[11] = {7, 2, 1, 2, 8, 5, 3, 4, 2, 2, 6}; 
-    size_t length = 11;
-    heapSort(data, length);
-    for(int i = 0; i < length; i++) {
-        cout << data[i] << " "; 
-    }
-    cout << endl;    
+    // int data[11] = {7, 2, 1, 2, 8, 5, 3, 4, 2, 2, 6}; 
+    // size_t length = 11;
+    // heapSort(data, length);
+    // for(int i = 0; i < length; i++) {
+    //     cout << data[i] << " "; 
+    // }
+    // cout << endl;    
 
     return 0;
 }
