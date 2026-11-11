@@ -94,7 +94,76 @@ class String {
 private:
     char *data; // obsah textoveho retazca (ak pridate dalsie atributy, tak tento musi zostat prvym atributom)
 
-    // TODO (tu pridajte kod implementujuci triedu)
+public:
+    //a
+    String() {
+        data = new char[1];
+        data[0] = '\0';
+    }
+    //b
+    String(const char *text) {
+        if (text == nullptr) {  
+            data = new char[1];
+            data[0] = '\0';
+        } else {
+            size_t length = std::strlen(text);
+            data = new char[length + 1];
+            std::strcpy(data, text);
+        }
+    }
+    //c
+    String(const String &other) {
+        size_t length = std::strlen(other.data);
+        data = new char[length + 1];
+        std::strcpy(data, other.data);
+    }
+    //d
+    size_t getLength() const {
+        return strlen(data);
+    }
+    //e
+    char getChar(size_t index) const {
+        if (index >= getLength()) {
+            return '\0';
+        }
+        return data[index];
+    }
+    //f
+    const char *toCString() const { 
+        return data;
+    }
+    //g 
+    void set(const char *text) {
+        if (text == nullptr) {
+            delete[] data;
+            data = new char[1];
+            data[0] = '\0';
+        } else {
+            delete[] data;
+            size_t length = std::strlen(text);
+            data = new char[length + 1];
+            std::strcpy(data, text);
+        }
+    }
+    //h
+    void append(const char *text) {
+        if (text == nullptr) {
+            return;
+        }
+        size_t currentLength = getLength();
+        size_t appendLength = strlen(text);
+        char *newData = new char[currentLength + appendLength + 1];
+        std::strncpy(newData, data, currentLength);
+        std::strncpy(newData + currentLength, text, appendLength);
+        newData[currentLength + appendLength] = '\0';
+        delete[] data;
+        data = newData;
+    }
+    //i
+    ~String() {
+        delete[] data;
+    }   
+
 };
 
 //-------------------------------------------------------------------------------------------------
