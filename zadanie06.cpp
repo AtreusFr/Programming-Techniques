@@ -113,6 +113,56 @@ public:
         }
     }
     //c
+    String(const String &other) {
+        int len = strlen(other.data);
+        data = new char[len + 1];
+        strcpy(data, other.data);
+    }
+    //d
+    size_t getLength() const {
+        return strlen(data);
+    }
+    //e
+    char getChar(size_t index) const {
+        if (index >= strlen(data)) {
+            return '\0';
+        }
+        return data[index];
+    }
+    //f
+    const char *toCString() const {
+        return data;
+    }
+    //g
+    void set(const char *text) {
+        delete[] data;
+        if (text == nullptr) {
+            data = new char[1];
+            data[0] = '\0';
+        } 
+        else {
+            int len = strlen(text);
+            data = new char[len + 1];   
+        strcpy(data, text);
+        }
+    }
+    //h
+    void append(const char *text) {
+        if (text == nullptr) {  
+            return;
+        }
+        int len1 = strlen(data);
+        int len2 = strlen(text);
+        char *newData = new char[len1 + len2 + 1];
+        strcpy(newData, data);
+        strcat(newData, text);
+        delete[] data;
+        data = newData;
+    }
+    //i
+    ~String() {
+        delete[] data;
+    }
     
 
 
