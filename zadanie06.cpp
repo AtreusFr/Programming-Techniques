@@ -143,7 +143,7 @@ public:
         else {
             int len = strlen(text);
             data = new char[len + 1];   
-        strcpy(data, text);
+            strcpy(data, text);
         }
     }
     //h
