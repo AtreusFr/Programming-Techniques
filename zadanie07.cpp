@@ -210,7 +210,16 @@ int sum(istringstream & text) noexcept {
 */
 
 list<string> translate(const map<string, string> & translator, const list<string> & sentence) noexcept {
-
+    list<string> result;
+    for (const auto & word : sentence) {
+        auto it = translator.find(word);
+        if (it != translator.end()) {
+            result.push_back(it->second);
+        } else {
+            result.push_back("?");
+        }
+    }
+    return result;
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -242,8 +251,42 @@ list<string> translate(const map<string, string> & translator, const list<string
 */
 
 bool areParenthesisPaired(const string & mathExpression) noexcept {
-    // TODO
-    return false; // tento riadok zmente podla zadania, tu je len kvoli kompilacii
+    stack<char> s;
+    for (char c : mathExpression) {
+        switch (c) {
+            case '(':
+            case '{':
+            case '[':
+            case '<':
+                s.push(c);
+                break;
+            case ')':
+                if (s.empty() || s.top() != '(') {
+                    return false;
+                }
+                s.pop();
+                break;
+            case '}':
+                if (s.empty() || s.top() != '{') {
+                    return false;
+                }
+                s.pop();
+                break;
+            case ']':
+                if (s.empty() || s.top() != '[') {
+                    return false;
+                }
+                s.pop();
+                break;
+            case '>':
+                if (s.empty() || s.top() != '<') {
+                    return false;
+                }
+                s.pop();
+                break;
+        }
+    }
+    return s.empty();
 }
 
 //-------------------------------------------------------------------------------------------------
