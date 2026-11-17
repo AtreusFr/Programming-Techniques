@@ -46,8 +46,11 @@ using namespace std;
 */
 
 queue<int> reverse(const list<int> & data) noexcept {
-    // TODO
-    return queue<int>(); // tento riadok zmente podla zadania, tu je len kvoli kompilacii
+    queue<int> result;
+    for (auto it = data.rbegin(); it != data.rend(); ++it) {
+        result.push(*it);
+    }
+    return result;
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -65,7 +68,15 @@ queue<int> reverse(const list<int> & data) noexcept {
 */
 
 void reverse(queue<int> & data) noexcept {
-    // TODO
+    stack<int> stack;
+    for (size_t i = 0; i < data.size(); ++i) {
+        stack.push(data.front());
+        data.pop();
+    }
+    for (size_t i = 0; i < stack.size(); ++i) {
+        data.push(stack.top());
+        stack.pop();
+    }
 }
 
 //-------------------------------------------------------------------------------------------------
