@@ -103,8 +103,8 @@ void reverse(queue<int> & data) noexcept {
 */
 
 vector<vector<int>> create2dVector(const size_t size1, const size_t size2, const int value) noexcept {
-    // TODO
-    return vector<vector<int>>(); // tento riadok zmente podla zadania, tu je len kvoli kompilacii
+    vector<vector<int>> answer(size1, vector<int>(size2, value));
+    return answer;
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -131,8 +131,7 @@ vector<vector<int>> create2dVector(const size_t size1, const size_t size2, const
 */
 
 string connectWithSpace(const string & text, const int number) noexcept {
-    // TODO
-    return string(); // tento riadok zmente podla zadania, tu je len kvoli kompilacii
+    return text + " " + to_string(number);
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -160,8 +159,12 @@ string connectWithSpace(const string & text, const int number) noexcept {
 */
 
 int sum(istringstream & text) noexcept {
-    // TODO
-    return -1; // tento riadok zmente podla zadania, tu je len kvoli kompilacii
+    int sum = 0;
+    int number;
+    while (text >> number) {
+        sum += number;
+    }
+    return sum;
 }
 
 //-------------------------------------------------------------------------------------------------
