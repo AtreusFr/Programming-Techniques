@@ -69,11 +69,13 @@ queue<int> reverse(const list<int> & data) noexcept {
 
 void reverse(queue<int> & data) noexcept {
     stack<int> stack;
-    for (size_t i = 0; i < data.size(); ++i) {
+
+    while (!data.empty()) {
         stack.push(data.front());
         data.pop();
     }
-    for (size_t i = 0; i < stack.size(); ++i) {
+
+    while (!stack.empty()) {
         data.push(stack.top());
         stack.pop();
     }
@@ -208,8 +210,7 @@ int sum(istringstream & text) noexcept {
 */
 
 list<string> translate(const map<string, string> & translator, const list<string> & sentence) noexcept {
-    // TODO
-    return list<string>(); // tento riadok zmente podla zadania, tu je len kvoli kompilacii
+
 }
 
 //-------------------------------------------------------------------------------------------------
