@@ -212,9 +212,9 @@ int sum(istringstream & text) noexcept {
 list<string> translate(const map<string, string> & translator, const list<string> & sentence) noexcept {
     list<string> result;
     for (const auto & word : sentence) {
-        auto it = translator.find(word);
-        if (it != translator.end()) {
-            result.push_back(it->second);
+        auto i = translator.find(word);
+        if (i != translator.end()) {
+            result.push_back(i->second);
         } else {
             result.push_back("?");
         }
@@ -252,6 +252,7 @@ list<string> translate(const map<string, string> & translator, const list<string
 
 bool areParenthesisPaired(const string & mathExpression) noexcept {
     stack<char> s;
+    
     for (char c : mathExpression) {
         switch (c) {
             case '(':
