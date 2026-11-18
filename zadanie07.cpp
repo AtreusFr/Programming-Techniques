@@ -332,8 +332,7 @@ int maxValue(int a, int b) noexcept {
 }
 
 int execute(int (*function)(int, int), int parameter1, int parameter2) {
-    // TODO
-    return -1; // tento riadok zmente podla zadania, tu je len kvoli kompilacii
+    return function(parameter1, parameter2);
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -378,8 +377,16 @@ enum class ExceptionType {
 };
 
 ExceptionType detectException(void (*function)()) noexcept {
-    // TODO
-    return ExceptionType::NO_EXCEPTION; // tento riadok zmente podla zadania, tu je len kvoli kompilacii
+    try {
+        function();
+        return ExceptionType::NO_EXCEPTION;
+    } catch (const invalid_argument&) {
+        return ExceptionType::INVALID_ARGUMENT;
+    } catch (const bad_alloc&) {
+        return ExceptionType::BAD_ALLOC;
+    } catch (...) {
+        return ExceptionType::UNKNOWN_EXCEPTION;
+    }
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -445,8 +452,16 @@ public:
 };
 
 list<int> createList(const list<int>::size_type length, const list<int>::size_type indexOfOne) {
-    // TODO
-    return list<int>(); // tento riadok zmente podla zadania, tu je len kvoli kompilacii
+    if (indexOfOne >= length) {
+        throw IndexOutOfRangeException(length, indexOfOne);
+    }
+
+    list<int> result(length, 0);
+    
+    auto i = result.begin();
+    advance(i, indexOfOne);
+    *i = 1;
+    return result;
 }
 
 //-------------------------------------------------------------------------------------------------
