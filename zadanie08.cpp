@@ -49,11 +49,12 @@ using namespace std;
 */
 
 double average(const initializer_list<int> & data) {
-    int sum = accumulate(data.begin(), data.end(), 0);
     if (data.size() == 0) {
         throw invalid_argument("inicializacny zoznam je prazdny");
     }
-    return sum / data.size();
+    int sum = accumulate(data.begin(), data.end(), 0);
+    double avg = static_cast<double>(sum) / data.size();
+    return avg;
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -276,6 +277,6 @@ void sort2(vector<int> & data) noexcept {
 // tu mozete doplnit pomocne testovacie funkcie a datove typy
 
 int main() {
-    
+
     return 0;
 }
