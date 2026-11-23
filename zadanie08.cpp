@@ -276,8 +276,6 @@ void sort2(vector<int> & data) noexcept {
 // tu mozete doplnit pomocne testovacie funkcie a datove typy
 
 int main() {
-
-    // tu mozete doplnit testovaci kod
-
+    
     return 0;
 }
